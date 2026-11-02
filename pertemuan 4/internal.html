@@ -1,0 +1,406 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mie Ayam 77</title>
+
+    <style>
+        /* Mengatur warna utama yang digunakan pada website. */
+        :root {
+            --primary: #183153;
+            --secondary: #f4c430;
+            --background: #fffaf0;
+            --text: #333333;
+            --white: #ffffff;
+        }
+
+        /* Membuat perhitungan ukuran elemen lebih konsisten. */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Mengatur font, warna teks, dan latar belakang halaman. */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Membatasi lebar konten dan memusatkannya. */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Membuat bagian header dengan latar biru tua. */
+        .header {
+            padding: 25px 0;
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* Mengatur ukuran dan bentuk logo warung. */
+        .logo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+        }
+
+        /* Mengatur judul utama website. */
+        .header h1 {
+            margin: 10px 0 0;
+            font-size: 32px;
+        }
+
+        /* Mengatur tampilan slogan warung. */
+        .header p {
+            margin: 5px 0 0;
+            color: #fce9a4;
+        }
+
+        /* Menata menu navigasi agar berada di tengah. */
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background-color: var(--secondary);
+        }
+
+        /* Mengatur tautan navigasi agar mudah dibaca. */
+        .navbar a {
+            padding: 8px 12px;
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        /* Memberikan efek saat tautan navigasi diarahkan kursor. */
+        .navbar a:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Mengatur jarak bagian utama dari header. */
+        main {
+            padding: 30px 0;
+        }
+
+        /* Membuat setiap bagian konten berbentuk kartu. */
+        .section {
+            margin-bottom: 25px;
+            padding: 25px;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Menyeragamkan warna dan jarak judul bagian. */
+        .section h2 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        /* Menyusun katalog produk dalam tiga kolom. */
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        /* Mengatur kartu setiap produk. */
+        .product-card {
+            overflow: hidden;
+            padding: 15px;
+            border: 1px solid #eeeeee;
+            border-radius: 10px;
+            background-color: var(--white);
+        }
+
+        /* Menyamakan ukuran foto produk. */
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Mengatur judul produk agar menonjol. */
+        .product-card h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        /* Mengatur warna dan ukuran harga produk. */
+        .price {
+            color: #b45309;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Menyusun daftar keunggulan warung. */
+        .advantages {
+            padding-left: 22px;
+        }
+
+        /* Memberikan jarak antarbutir keunggulan. */
+        .advantages li {
+            margin-bottom: 8px;
+        }
+
+        /* Menyusun kolom formulir menjadi dua kolom. */
+        .order-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        /* Menata label dan input secara vertikal. */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* Membuat elemen tertentu memenuhi lebar formulir. */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Menyamakan tampilan kolom input dan pilihan menu. */
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        /* Mengatur tinggi minimum kolom catatan. */
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Mengatur tampilan tombol pemesanan. */
+        .button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Mengubah warna tombol saat diarahkan kursor. */
+        .button:hover {
+            background-color: #294d79;
+        }
+
+        /* Membuat footer sebagai penutup halaman. */
+        .footer {
+            padding: 20px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* Menyesuaikan katalog untuk layar tablet. */
+        @media (max-width: 800px) {
+            .product-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* Menyesuaikan seluruh konten untuk layar ponsel. */
+        @media (max-width: 520px) {
+            .product-container,
+            .order-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER: Menampilkan logo, nama, dan slogan warung. -->
+    <header class="header" id="beranda">
+        <div class="container">
+            <img src="images/logo.jpg"
+                 alt="Logo Mie Ayam 77"
+                 class="logo">
+
+            <h1>MIE AYAM 77</h1>
+            <p>Tempatnya Mie Ayam Enak</p>
+        </div>
+    </header>
+
+    <!-- NAVIGASI: Menghubungkan pengguna ke bagian website. -->
+    <nav class="navbar">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#produk">Menu</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#pesan">Pemesanan</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- TENTANG: Menjelaskan usaha Mie Ayam 77. -->
+        <section class="section" id="tentang">
+            <h2>Selamat Datang di Mie Ayam 77</h2>
+            <p>
+                Mie Ayam 77 menyediakan berbagai pilihan mie ayam
+                dengan cita rasa gurih dan pelengkap yang lezat.
+                Kami menghadirkan menu yang cocok untuk dinikmati
+                bersama keluarga maupun teman.
+            </p>
+        </section>
+
+        <!-- PRODUK: Menampilkan foto, deskripsi, dan harga menu. -->
+        <section class="section" id="produk">
+            <h2>Katalog Menu</h2>
+
+            <div class="product-container">
+
+                <article class="product-card">
+                    <img src="images/mie ayam bakso.jpg"
+                         alt="Mie Ayam Bakso">
+                    <h3>Mie Ayam Bakso</h3>
+                    <p>Mie ayam gurih dengan tambahan bakso.</p>
+                    <p class="price">Rp 20.000</p>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/mie ayam ceker.jpg"
+                         alt="Mie Ayam Ceker">
+                    <h3>Mie Ayam Ceker</h3>
+                    <p>Mie ayam dengan ceker berbumbu yang lezat.</p>
+                    <p class="price">Rp 22.000</p>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/mie ayam complete.jpg"
+                         alt="Mie Ayam Complete">
+                    <h3>Mie Ayam Complete</h3>
+                    <p>Mie ayam dengan aneka pelengkap.</p>
+                    <p class="price">Rp 25.000</p>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/mie ayam jamur.jpg"
+                         alt="Mie Ayam Jamur">
+                    <h3>Mie Ayam Jamur</h3>
+                    <p>Mie ayam dengan tambahan jamur gurih.</p>
+                    <p class="price">Rp 23.000</p>
+                </article>
+
+                <article class="product-card">
+                    <img src="images/mie ayam yamin.jpg"
+                         alt="Mie Ayam Yamin">
+                    <h3>Mie Ayam Yamin</h3>
+                    <p>Mie ayam yamin dengan rasa manis dan gurih.</p>
+                    <p class="price">Rp 20.000</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- KEUNGGULAN: Menampilkan kelebihan produk dan layanan. -->
+        <section class="section" id="keunggulan">
+            <h2>Keunggulan Kami</h2>
+            <ul class="advantages">
+                <li>Memiliki beragam pilihan menu mie ayam.</li>
+                <li>Deskripsi dan harga produk ditampilkan dengan jelas.</li>
+                <li>Tampilan website sederhana dan mudah digunakan.</li>
+                <li>Website dapat menyesuaikan ukuran layar perangkat.</li>
+            </ul>
+        </section>
+
+        <!-- FORMULIR: Menyediakan kolom untuk data pemesanan. -->
+        <section class="section" id="pesan">
+            <h2>Formulir Pemesanan</h2>
+
+            <form class="order-form" action="#" method="post">
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama"
+                           placeholder="Masukkan nama" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telepon">Nomor Telepon</label>
+                    <input type="tel" id="telepon" name="telepon"
+                           placeholder="Masukkan nomor telepon" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="menu">Pilih Menu</label>
+                    <select id="menu" name="menu">
+                        <option value="bakso">Mie Ayam Bakso</option>
+                        <option value="ceker">Mie Ayam Ceker</option>
+                        <option value="complete">Mie Ayam Complete</option>
+                        <option value="jamur">Mie Ayam Jamur</option>
+                        <option value="yamin">Mie Ayam Yamin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jumlah">Jumlah Pesanan</label>
+                    <input type="number" id="jumlah" name="jumlah"
+                           min="1" value="1" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="catatan">Catatan Pesanan</label>
+                    <textarea id="catatan" name="catatan"
+                              placeholder="Tuliskan catatan pesanan"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <button class="button" type="submit">
+                        Kirim Pesanan
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- KONTAK: Menampilkan informasi kontak usaha. -->
+        <section class="section" id="kontak">
+            <h2>Kontak Kami</h2>
+            <p>Untuk informasi menu dan pemesanan, silakan hubungi Mie Ayam 77 https://www.instagram.com/monelo00/.JFV  `.</p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: Menampilkan keterangan penutup website. -->
+    <footer class="footer">
+        <p>&copy; 2026 Mie Ayam 77. Semua hak dilindungi.</p>
+    </footer>
+
+</body>
+</html>
+```
