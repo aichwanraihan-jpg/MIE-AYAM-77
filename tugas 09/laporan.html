@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Tugas 09 - Mie Ayam 77</title>
+  <style>
+    body { max-width: 900px; margin: 40px auto; padding: 0 24px; font-family: Arial, sans-serif; color: #172033; }
+    h1, h2 { color: #1e2a44; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #e9eef7; }
+    pre { overflow: auto; border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px; }
+    .info { background: #eef6ff; border-left: 4px solid #3b82f6; padding: 12px 16px; }
+  </style>
+</head>
+<body>
+  <h1>Laporan Tugas 09</h1>
+  <h2>Perancangan Database Mie Ayam 77</h2>
+
+  <p class="info">
+    Produk pada database diambil dari katalog Tugas 5 Mie Ayam 77, dengan 3 kategori dan 19 produk.
+  </p>
+
+  <h2>Penjelasan Kebutuhan Sistem</h2>
+  <ol>
+    <li>Sistem menyimpan kategori produk dan daftar produk beserta harga.</li>
+    <li>Sistem menyimpan identitas pelanggan beserta nomor WhatsApp.</li>
+    <li>Sistem mencatat pesanan pelanggan beserta status dan catatan.</li>
+    <li>Satu pesanan dapat berisi beberapa jenis produk.</li>
+    <li>Sistem menyimpan jumlah, harga satuan, dan subtotal setiap produk.</li>
+    <li>Sistem mencatat metode dan status pembayaran.</li>
+  </ol>
+
+  <h2>Relasi Antar-Tabel</h2>
+  <table>
+    <thead><tr><th>Tabel Utama</th><th>Relasi</th><th>Tabel Terkait</th></tr></thead>
+    <tbody>
+      <tr><td>category</td><td>One-to-many</td><td>product</td></tr>
+      <tr><td>customer</td><td>One-to-many</td><td>orders</td></tr>
+      <tr><td>orders</td><td>One-to-many</td><td>order_item</td></tr>
+      <tr><td>product</td><td>One-to-many</td><td>order_item</td></tr>
+      <tr><td>orders</td><td>One-to-one</td><td>payment</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Kebutuhan Data Contoh</h2>
+  <table>
+    <thead><tr><th>Data</th><th>Jumlah</th></tr></thead>
+    <tbody>
+      <tr><td>Kategori</td><td>3</td></tr>
+      <tr><td>Produk</td><td>19</td></tr>
+      <tr><td>Pelanggan</td><td>2</td></tr>
+      <tr><td>Pesanan</td><td>2</td></tr>
+      <tr><td>Item pesanan</td><td>5 baris</td></tr>
+      <tr><td>Pembayaran</td><td>2</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Contoh Rincian Transaksi</h2>
+  <table>
+    <thead><tr><th>Pesanan</th><th>Pelanggan</th><th>Produk</th><th>Jumlah</th><th>Subtotal</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Andi Pratama</td><td>Mie Ayam Bakso</td><td>2</td><td>Rp36.000</td></tr>
+      <tr><td>1</td><td>Andi Pratama</td><td>Es Teh</td><td>2</td><td>Rp10.000</td></tr>
+      <tr><td>1</td><td>Andi Pratama</td><td>Es Jeruk</td><td>1</td><td>Rp8.000</td></tr>
+      <tr><td>2</td><td>Siti Rahma</td><td>Mie Ayam Complete</td><td>1</td><td>Rp22.000</td></tr>
+      <tr><td>2</td><td>Siti Rahma</td><td>Air Mineral</td><td>1</td><td>Rp5.000</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cara Import</h2>
+  <pre>1. Buka phpMyAdmin
+2. Pilih Import
+3. Pilih mie_ayam_77_database.sql
+4. Tekan Go
+5. Jalankan query_tugas.sql untuk melihat hasil query</pre>
+</body>
+</html>

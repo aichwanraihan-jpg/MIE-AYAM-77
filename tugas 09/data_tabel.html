@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pratinjau Data Tabel - Mie Ayam 77</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; color: #202938; background: #f3f5f8; }
+    body { margin: 0; padding: 28px; }
+    main { max-width: 1180px; margin: auto; }
+    header, section { background: #fff; border: 1px solid #d8dee8; border-radius: 8px; margin-bottom: 20px; padding: 20px 24px; }
+    h1 { margin: 0 0 8px; color: #263b5b; }
+    h2 { font-size: 19px; margin: 0 0 14px; color: #263b5b; }
+    p { margin: 0; line-height: 1.5; }
+    .note { margin-top: 12px; padding: 10px 12px; background: #fff7df; border-left: 4px solid #e7aa23; font-size: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 11px; border: 1px solid #d8dee8; text-align: left; }
+    th { background: #eaf0f8; color: #263b5b; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    td.number { text-align: right; white-space: nowrap; }
+    .count { float: right; color: #667085; font-size: 13px; font-weight: normal; }
+    @media print { body { padding: 0; background: #fff; } header, section { break-inside: avoid; border-radius: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Data Tabel Database Mie Ayam 77</h1>
+    <p>Pratinjau data yang disiapkan untuk diimpor dari <strong>mie_ayam_77_database.sql</strong>.</p>
+    <p class="note">Ini adalah pratinjau data dari file SQL, bukan screenshot hasil eksekusi phpMyAdmin.</p>
+  </header>
+
+  <section>
+    <h2>Tabel category <span class="count">3 baris</span></h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>category_id (PK)</th><th>category_name</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Mie Ayam</td></tr>
+        <tr><td>2</td><td>Bakso</td></tr>
+        <tr><td>3</td><td>Minuman</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Tabel product <span class="count">19 baris</span></h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>product_id (PK)</th><th>category_id (FK)</th><th>product_name</th><th>price (Rp)</th><th>image_name</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td><td>Mie Ayam Bakso</td><td class="number">18.000</td><td>mie ayam bakso.jpg</td></tr>
+        <tr><td>2</td><td>1</td><td>Mie Ayam Ceker</td><td class="number">17.000</td><td>mie ayam ceker.jpg</td></tr>
+        <tr><td>3</td><td>1</td><td>Mie Ayam Complete</td><td class="number">22.000</td><td>mie ayam complete.jpg</td></tr>
+        <tr><td>4</td><td>1</td><td>Mie Ayam Jamur</td><td class="number">18.000</td><td>mie ayam jamur.jpg</td></tr>
+        <tr><td>5</td><td>1</td><td>Mie Ayam Yamin</td><td class="number">17.000</td><td>mie ayam yamin.jpg</td></tr>
+        <tr><td>6</td><td>1</td><td>Mie Ayam Original</td><td class="number">15.000</td><td>mie ayam original.jpg</td></tr>
+        <tr><td>7</td><td>2</td><td>Bakso Beranak Mercon</td><td class="number">25.000</td><td>bakso beranak mercon.jpg</td></tr>
+        <tr><td>8</td><td>2</td><td>Bakso Goreng</td><td class="number">15.000</td><td>bakso goreng.jpg</td></tr>
+        <tr><td>9</td><td>2</td><td>Bakso Keju</td><td class="number">20.000</td><td>bakso keju.jpg</td></tr>
+        <tr><td>10</td><td>2</td><td>Bakso Mercon</td><td class="number">20.000</td><td>bakso mercon.jpg</td></tr>
+        <tr><td>11</td><td>2</td><td>Bakso Telur</td><td class="number">18.000</td><td>bakso telur.jpg</td></tr>
+        <tr><td>12</td><td>2</td><td>Bakso Urat</td><td class="number">18.000</td><td>bakso urat.jpg</td></tr>
+        <tr><td>13</td><td>3</td><td>Es Campur</td><td class="number">12.000</td><td>es campur.jpg</td></tr>
+        <tr><td>14</td><td>3</td><td>Es Jeruk</td><td class="number">8.000</td><td>es jeruk.jpg</td></tr>
+        <tr><td>15</td><td>3</td><td>Es Teh</td><td class="number">5.000</td><td>es teh.jpg</td></tr>
+        <tr><td>16</td><td>3</td><td>Es Teler</td><td class="number">15.000</td><td>es teler.jpg</td></tr>
+        <tr><td>17</td><td>3</td><td>Air Mineral</td><td class="number">5.000</td><td>air mineral.jpg</td></tr>
+        <tr><td>18</td><td>3</td><td>Jus Alpukat</td><td class="number">12.000</td><td>jus alpukat.jpg</td></tr>
+        <tr><td>19</td><td>3</td><td>Es Kelapa Muda</td><td class="number">10.000</td><td>es kelapa muda.jpg</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Tabel customer <span class="count">2 baris</span></h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>customer_id (PK)</th><th>customer_name</th><th>whatsapp</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Andi Pratama</td><td>628123456789</td></tr>
+        <tr><td>2</td><td>Siti Rahma</td><td>628987654321</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Tabel orders <span class="count">2 baris</span></h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>order_id (PK)</th><th>customer_id (FK)</th><th>order_date</th><th>status</th><th>total_amount (Rp)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td><td>2026-11-25 12:10</td><td>Diproses</td><td class="number">54.000</td></tr>
+        <tr><td>2</td><td>2</td><td>2026-11-25 13:25</td><td>Selesai</td><td class="number">27.000</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Tabel order_item <span class="count">5 baris</span></h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>order_item_id (PK)</th><th>order_id (FK)</th><th>product_id (FK)</th><th>quantity</th><th>unit_price (Rp)</th><th>subtotal (Rp)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td><td>1 - Mie Ayam Bakso</td><td>2</td><td class="number">18.000</td><td class="number">36.000</td></tr>
+        <tr><td>2</td><td>1</td><td>15 - Es Teh</td><td>2</td><td class="number">5.000</td><td class="number">10.000</td></tr>
+        <tr><td>3</td><td>1</td><td>14 - Es Jeruk</td><td>1</td><td class="number">8.000</td><td class="number">8.000</td></tr>
+        <tr><td>4</td><td>2</td><td>3 - Mie Ayam Complete</td><td>1</td><td class="number">22.000</td><td class="number">22.000</td></tr>
+        <tr><td>5</td><td>2</td><td>17 - Air Mineral</td><td>1</td><td class="number">5.000</td><td class="number">5.000</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Tabel payment <span class="count">2 baris</span></h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>payment_id (PK)</th><th>order_id (FK)</th><th>payment_method</th><th>payment_status</th><th>amount (Rp)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td><td>COD</td><td>Belum Dibayar</td><td class="number">54.000</td></tr>
+        <tr><td>2</td><td>2</td><td>Tunai</td><td>Lunas</td><td class="number">27.000</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+</body>
+</html>
