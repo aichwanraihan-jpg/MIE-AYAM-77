@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Hasil Laporan Pertemuan 5 - Mie Ayam 77</title>
+  <style>
+    @page { size: A4; margin: 18mm 17mm 17mm 17mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1f2933; font-family: "Segoe UI", Arial, sans-serif; line-height: 1.55; }
+    .cover { min-height: 245mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; border: 1.5mm solid #8b1d1d; padding: 22mm 18mm 18mm; }
+    .cover h1 { margin: 15mm 0 4mm; color: #8b1d1d; font-size: 26pt; }
+    .cover h2 { margin: 0; font-size: 18pt; }
+    .cover .subtitle { margin-top: 8mm; font-size: 12pt; }
+    .identity { width: 85mm; margin: 0 auto 18mm; text-align: left; }
+    .identity div { display: grid; grid-template-columns: 28mm 3mm auto; margin: 2mm 0; }
+    .identity .line { border-bottom: 1px solid #4b5563; min-height: 7mm; }
+    .brand-mark { width: 28mm; height: 28mm; margin: 0 auto; border-radius: 50%; background: #8b1d1d; color: white; display: grid; place-items: center; font-size: 22pt; font-weight: 700; }
+    h2 { color: #8b1d1d; font-size: 17pt; margin-top: 0; border-bottom: 1px solid #d1d5db; padding-bottom: 2mm; }
+    h3 { color: #374151; font-size: 12pt; margin: 5mm 0 2mm; }
+    p { margin: 2mm 0 3mm; }
+    ul, ol { margin: 2mm 0 4mm; padding-left: 6mm; }
+    li { margin: 1mm 0; }
+    table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.5pt; }
+    th { background: #8b1d1d; color: white; }
+    th, td { border: 1px solid #cbd5e1; padding: 2mm; vertical-align: top; }
+    .section { page-break-before: always; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0; }
+    .card { border: 1px solid #d1d5db; border-radius: 2mm; padding: 3mm; background: #fafafa; }
+    .card strong { display: block; color: #8b1d1d; font-size: 16pt; }
+    .status { color: #166534; font-weight: 700; }
+    .note { border-left: 3px solid #d97706; background: #fffbeb; padding: 3mm 4mm; margin: 4mm 0; }
+    .footer { margin-top: 8mm; font-size: 9pt; color: #6b7280; text-align: center; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="brand-mark">77</div>
+      <h1>LAPORAN HASIL PRAKTIKUM</h1>
+      <h2>Pertemuan 5 - Pembuatan Website Pemesanan</h2>
+      <p class="subtitle">Mie Ayam 77</p>
+    </div>
+    <div class="identity">
+      <div><span>Nama</span><span>:</span><span class="line"></span></div>
+      <div><span>NIM</span><span>:</span><span class="line"></span></div>
+      <div><span>Kelas</span><span>:</span><span class="line"></span></div>
+      <div><span>Hari/Tanggal</span><span>:</span><span class="line"></span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>1. Identitas dan Tujuan</h2>
+    <p>Laporan ini disusun berdasarkan hasil implementasi website <strong>Mie Ayam 77</strong> pada folder proyek Pertemuan 5. Website menyediakan katalog menu, pencarian, filter kategori, keranjang, perhitungan total, serta pembuatan draf pesan pemesanan melalui WhatsApp.</p>
+    <p>Tujuan praktikum adalah menerapkan pembuatan antarmuka web responsif dengan HTML, CSS, dan JavaScript, sekaligus mengelola data menu dan interaksi keranjang secara dinamis.</p>
+
+    <div class="summary">
+      <div class="card"><strong>19</strong>Menu pada katalog</div>
+      <div class="card"><strong>3</strong>Kategori utama</div>
+      <div class="card"><strong>HTML/CSS/JS</strong>Teknologi inti</div>
+    </div>
+
+    <h3>Lingkup implementasi</h3>
+    <table>
+      <thead><tr><th>Komponen</th><th>Hasil implementasi</th></tr></thead>
+      <tbody>
+        <tr><td>Struktur halaman</td><td>Header, hero, katalog menu, keranjang/pesanan, informasi usaha, dan footer.</td></tr>
+        <tr><td>Katalog</td><td>6 varian mie ayam, 6 varian bakso, dan 7 pilihan minuman.</td></tr>
+        <tr><td>Interaksi</td><td>Pencarian nama, filter kategori, tambah menu, ubah jumlah, hapus item, dan hitung total.</td></tr>
+        <tr><td>Penyimpanan</td><td>Keranjang dipulihkan melalui localStorage pada browser yang sama.</td></tr>
+        <tr><td>Kontak pemesan</td><td>Nama, nomor WhatsApp, catatan pesanan, dan draf pesan disusun sebelum dibuka di WhatsApp.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>2. Teknologi dan Struktur</h2>
+    <table>
+      <thead><tr><th>Lapisan</th><th>Teknologi</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td>Struktur</td><td>HTML5 semantik</td><td>Menentukan judul, navigasi, bagian menu, formulir, dan footer.</td></tr>
+        <tr><td>Tampilan</td><td>CSS3, Flexbox, Grid</td><td>Tata letak responsif, kartu menu, tombol, warna, dan breakpoint.</td></tr>
+        <tr><td>Logika</td><td>JavaScript ES Modules</td><td>Memisahkan data, keranjang, penyimpanan, aplikasi, dan pemeriksaan pesanan.</td></tr>
+        <tr><td>Data</td><td>Array objek JavaScript</td><td>Menyimpan identitas, kategori, deskripsi, harga, dan gambar menu.</td></tr>
+        <tr><td>Integrasi</td><td>WhatsApp <code>wa.me</code></td><td>Membuka draf pesan yang harus dikirim manual oleh pengguna.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Susunan berkas utama</h3>
+    <table>
+      <thead><tr><th>Berkas/Folder</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>Halaman utama dan konten awal website.</td></tr>
+        <tr><td><code>css/style.css</code></td><td>Seluruh gaya tampilan dan responsivitas.</td></tr>
+        <tr><td><code>java script/data.js</code></td><td>Katalog 19 menu beserta kategori dan harga.</td></tr>
+        <tr><td><code>java script/app.js</code></td><td>Inisialisasi, pencarian, filter, dan perenderan menu.</td></tr>
+        <tr><td><code>java script/cart.js</code></td><td>Logika keranjang dan perhitungan subtotal.</td></tr>
+        <tr><td><code>java script/storage.js</code></td><td>Penyimpanan dan pemulihan keranjang aman.</td></tr>
+        <tr><td><code>java script/checkout.js</code></td><td>Validasi data pemesan dan pembentukan draf WhatsApp.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>3. Alur Penggunaan</h2>
+    <ol>
+      <li>Pengguna membuka halaman utama dan melihat katalog Mie Ayam 77.</li>
+      <li>Pengguna mencari menu berdasarkan nama atau memilih kategori Mie Ayam, Bakso, atau Minuman.</li>
+      <li>Menu yang dipilih ditekan tombol “Tambah” sehingga masuk ke keranjang.</li>
+      <li>Pengguna mengubah jumlah, menghapus item, atau mengosongkan keranjang bila diperlukan.</li>
+      <li>Website menghitung total sementara berdasarkan harga katalog dan jumlah pesanan.</li>
+      <li>Pengguna mengisi nama, nomor WhatsApp, dan catatan pesanan.</li>
+      <li>Sistem memvalidasi data, menampilkan ringkasan, lalu membentuk tautan WhatsApp.</li>
+      <li>Pengguna meninjau dan mengirim pesan sendiri; pesanan baru dikonfirmasi oleh penjual secara manual.</li>
+    </ol>
+
+    <h3>Daftar kategori menu</h3>
+    <table>
+      <thead><tr><th>Kategori</th><th>Jumlah</th><th>Contoh menu</th></tr></thead>
+      <tbody>
+        <tr><td>Mie Ayam</td><td>6</td><td>Mie Ayam Original, Bakso, Ceker, Complete, Jamur, dan Yamin.</td></tr>
+        <tr><td>Bakso</td><td>6</td><td>Bakso Goreng, Keju, Mercon, Beranak Mercon, Telur, dan Urat.</td></tr>
+        <tr><td>Minuman</td><td>7</td><td>Es Campur, Es Jeruk, Es Teh, Es Teler, Air Mineral, Jus Alpukat, dan Es Kelapa Muda.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>4. Hasil Pengujian</h2>
+    <p class="status">Status dokumentasi verifikasi: pemeriksaan implementasi lokal telah dilakukan.</p>
+    <table>
+      <thead><tr><th>Pengujian</th><th>Hasil</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td>Pencarian dan filter</td><td>Lulus</td><td>Pencarian dapat digabungkan dengan kategori dan menampilkan keadaan hasil kosong.</td></tr>
+        <tr><td>Keranjang</td><td>Lulus</td><td>Tambah, ubah jumlah, hapus, gabung item yang sama, serta total dapat berjalan.</td></tr>
+        <tr><td>Penyimpanan browser</td><td>Lulus</td><td>Keranjang valid dipulihkan; data rusak ditolak dan tidak menghentikan aplikasi.</td></tr>
+        <tr><td>Validasi formulir</td><td>Lulus</td><td>Nama dan nomor WhatsApp divalidasi; pesan kesalahan ditampilkan.</td></tr>
+        <tr><td>Sintaks JavaScript</td><td>Lulus</td><td>Seluruh modul utama dapat diperiksa dengan <code>node --check</code>.</td></tr>
+        <tr><td>Responsivitas</td><td>Lulus pada pemeriksaan tersedia</td><td>Telah diuji pada lebar umum desktop dan seluler menurut catatan verifikasi.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Contoh hasil perhitungan</h3>
+    <p>Jika pengguna memesan <strong>Mie Ayam Complete 1 × Rp22.000</strong> dan <strong>Es Teh 2 × Rp5.000</strong>, maka total sementara adalah <strong>Rp32.000</strong>.</p>
+
+    <div class="note">
+      <strong>Catatan penting:</strong> nomor WhatsApp usaha belum harus dianggap aktif sampai nomor sebenarnya dikonfigurasi pada
+      <code>java script/config.js</code>. Nama, harga, dan gambar menu saat ini merupakan data pengembangan dan perlu disesuaikan dengan kondisi usaha sebelum dipublikasikan.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>5. Kelebihan, Kekurangan, dan Rencana</h2>
+    <table>
+      <thead><tr><th>Kategori</th><th>Pembahasan</th></tr></thead>
+      <tbody>
+        <tr><td>Kelebihan</td><td>Ringan, mudah dijalankan, tidak memerlukan database, tampilan responsif, dan alur pemesanan mudah dipahami.</td></tr>
+        <tr><td>Batasan</td><td>Belum memiliki backend, stok real-time, pembayaran, akun pengguna, atau reservasi otomatis.</td></tr>
+        <tr><td>Keamanan/keandalan</td><td>Data keranjang dapat dimodifikasi pengguna; total tetap bersifat estimasi dan memerlukan konfirmasi penjual.</td></tr>
+        <tr><td>Pengembangan lanjutan</td><td>Menambah backend dan database, autentikasi admin, sinkronisasi stok, validasi server, pembayaran, serta hosting produksi.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Kesimpulan</h2>
+    <p>Website Mie Ayam 77 pada Pertemuan 5 telah berhasil dibuat sebagai aplikasi frontend statis. Fitur utama yang sudah tersedia meliputi katalog menu, pencarian, filter kategori, keranjang belanja, perhitungan total, penyimpanan browser, validasi data pemesan, dan pembentukan draf pesan WhatsApp.</p>
+    <p>Implementasi belum menjadi sistem pemesanan otomatis karena belum memiliki backend dan basis data. Sistem ini hanya membantu penyusunan pesanan sementara, sedangkan ketersediaan stok serta konfirmasi pesanan tetap dilakukan secara manual melalui WhatsApp.</p>
+
+    <div class="footer">Dokumen: Hasil Laporan Pertemuan 5 | Mie Ayam 77 | Disusun dari implementasi proyek lokal</div>
+  </section>
+</body>
+</html>
