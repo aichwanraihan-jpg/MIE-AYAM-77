@@ -12,7 +12,7 @@ $pageTitle = 'Mie Ayam 77 - Menu';
     >
     <title>Mie Ayam 77 Ã¢â‚¬â€ Menu</title>
     <link rel="stylesheet" href="css/style.css">
-    <script type="module" src="java%20script/app.js"></script>
+    <script type="module" src="js/app.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -222,7 +222,7 @@ $pageTitle = 'Mie Ayam 77 - Menu';
             </button>
             <p class="form-note">
               Tombol aktif setelah nomor WhatsApp usaha diisi di
-              <code>java script/config.js</code>.
+              <code>js/config.js</code>.
             </p>
           </form>
           <p id="order-status" class="order-status" aria-live="polite"></p>
