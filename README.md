@@ -1,6 +1,6 @@
 # Puncak Rental
 
-Website penyewaan alat hiking menggunakan HTML, CSS, dan JavaScript murni, tanpa proses build atau dependensi runtime.
+Website penjualan mie ayam melalui web menggunakan HTML, CSS, dan JavaScript murni, tanpa proses build atau dependensi runtime.
 
 ## Menjalankan
 
